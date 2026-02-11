@@ -7,14 +7,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { auth } from "@/lib/better-auth";
+import { requireSession } from "@/lib/auth/session";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function DashboardPage() {
+  const session = await requireSession();
+
   const logout = async () => {
     "use server";
-    // Invalidate the user's session here
-    // This is a placeholder; implement your session invalidation logic
+
     await auth.api.signOut({
       headers: await headers(),
     });
@@ -27,7 +29,9 @@ export default async function DashboardPage() {
         <div className="mb-8 flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold">Dashboard</h1>
-            <p className="text-muted-foreground">Welcome back!</p>
+            <p className="text-muted-foreground">
+              Welcome back, {session.user.name || session.user.email}.
+            </p>
           </div>
           <form action={logout}>
             <Button type="submit" variant="outline">
@@ -57,7 +61,7 @@ export default async function DashboardPage() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                Manage your account information and settings here.
+                Signed in as {session.user.email}.
               </p>
             </CardContent>
           </Card>

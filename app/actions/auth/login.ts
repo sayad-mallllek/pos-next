@@ -19,6 +19,14 @@ function asText(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : "";
 }
 
+function getSafeRedirectTarget(redirectTo: string) {
+  if (!redirectTo || !redirectTo.startsWith("/")) {
+    return "/dashboard";
+  }
+
+  return redirectTo;
+}
+
 function readLoginForm(formData: FormData): LoginFormShape {
   return {
     email: asText(formData.get("email")),
@@ -28,19 +36,21 @@ function readLoginForm(formData: FormData): LoginFormShape {
 
 const loginAction = withFormState<LoginFormShape, LoginHandlerResult>(
   readLoginForm,
-  async (form) => {
+  async (form, formData) => {
     const validated = validateLoginForm(form);
 
     if (!validated.success) {
       return { errors: validated.errors };
     }
 
+    const callbackURL = getSafeRedirectTarget(asText(formData.get("redirectTo")));
+
     const { response, error } = await tryCatch(async () =>
       auth.api.signInEmail({
         body: {
           email: validated.data.email,
           password: validated.data.password,
-          callbackURL: "/dashboard",
+          callbackURL,
           rememberMe: true,
         },
         headers: await headers(),
@@ -50,7 +60,7 @@ const loginAction = withFormState<LoginFormShape, LoginHandlerResult>(
     if (error || !response)
       return {
         errors: {
-          general: [error.message || LOGIN_GENERIC_ERROR],
+          general: [error?.message || LOGIN_GENERIC_ERROR],
         },
       };
   }

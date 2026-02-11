@@ -1,11 +1,14 @@
 import { Logo } from "@/components/landing/logo";
 import Link from "next/link";
+import { redirectIfAuthenticated } from "@/lib/auth/session";
 
 export default async function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await redirectIfAuthenticated();
+
   return (
     <div className="flex min-h-screen">
       {/* Left side - Form */}
