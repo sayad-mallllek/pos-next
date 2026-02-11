@@ -1,29 +1,56 @@
-import { auth } from "@/lib/better-auth";
-import Elysia from "elysia";
-import { headers } from "next/headers";
+import { requireSessionFromHeaders } from "@/lib/auth/guards";
+import Elysia, { status } from "elysia";
 
-export const productsApi = new Elysia({ prefix: "/products" });
+const authGuard = new Elysia({ name: "auth-guard" }).derive(
+  { as: "global" },
+  async ({ request }) => {
+    const session = await requireSessionFromHeaders(request.headers);
 
-productsApi.get("/", async ({ headers }) => {
-  return { message: "List of products" };
-});
+    if (!session) {
+      return {
+        session: null,
+        user: null,
+      };
+    }
 
-productsApi.get("/:id", ({ params }) => {
-  return { message: `Product with ID: ${params.id}` };
-});
-
-productsApi.post(
-  "/",
-  ({ body }) => {
-    return { message: "Product created", product: body };
-  },
-  {}
+    return {
+      session: session.session,
+      user: session.user,
+    };
+  }
 );
 
-export type ProductsApiType = typeof productsApi;
+export const productsApi = new Elysia({ prefix: "/products" })
+  .use(authGuard)
+  .onBeforeHandle(({ session }) => {
+    if (!session) {
+      return status(401, {
+        error: "UNAUTHORIZED",
+        message: "You must be authenticated to access products.",
+      });
+    }
+  });
 
-type X = {
-  name: string;
-  brand: string;
-  meta: Record<string, unknown>;
-};
+productsApi.get("/", ({ user }) => {
+  return {
+    message: "List of products",
+    authenticatedAs: user?.email,
+  };
+});
+
+productsApi.get("/:id", ({ params, user }) => {
+  return {
+    message: `Product with ID: ${params.id}`,
+    authenticatedAs: user?.email,
+  };
+});
+
+productsApi.post("/", ({ body, user }) => {
+  return {
+    message: "Product created",
+    authenticatedAs: user?.email,
+    product: body,
+  };
+});
+
+export type ProductsApiType = typeof productsApi;
