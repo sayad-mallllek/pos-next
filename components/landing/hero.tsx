@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Fireflies } from "./fireflies";
+import { DashboardPreview } from "./dashboard-preview";
 
 export function Hero() {
   return (
@@ -59,65 +60,7 @@ export function Hero() {
         </div>
 
         {/* Preview Card */}
-        <div className="mt-16 w-full max-w-5xl">
-          <div className="overflow-hidden rounded-xl border border-forest-500/20 bg-forest-900/80 shadow-2xl backdrop-blur-sm">
-            {/* Window Header */}
-            <div className="flex items-center gap-2 border-b border-forest-500/20 bg-forest-950/80 px-4 py-3">
-              <div className="flex gap-1.5">
-                <div className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                <div className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                <div className="h-3 w-3 rounded-full bg-[#28c840]" />
-              </div>
-              <div className="flex-1 text-center">
-                <span className="text-xs text-forest-300/60">
-                  POS Dashboard
-                </span>
-              </div>
-            </div>
-
-            {/* Window Content */}
-            <div className="flex flex-col sm:grid grid-cols-12 gap-4 p-4">
-              {/* Sidebar */}
-              <div className="flex gap-2 overflow-hidden sm:block col-span-3 space-y-3">
-                <div className="flex items-center gap-2 rounded-lg bg-forest-500/20 px-3 py-2">
-                  <div className="h-4 w-4 rounded bg-forest-500" />
-                  <span className="text-sm text-forest-300">Dashboard</span>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-2 text-forest-400/60">
-                  <div className="h-4 w-4 rounded bg-forest-700" />
-                  <span className="text-sm">Products</span>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-2 text-forest-400/60">
-                  <div className="h-4 w-4 rounded bg-forest-700" />
-                  <span className="text-sm">Orders</span>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-2 text-forest-400/60">
-                  <div className="h-4 w-4 rounded bg-forest-700" />
-                  <span className="text-sm">Analytics</span>
-                </div>
-              </div>
-
-              {/* Main Content */}
-              <div className="col-span-6 space-y-4">
-                <div className="h-24 rounded-lg bg-gradient-to-r from-forest-500 to-forest-400" />
-                <div className="h-8 rounded-lg bg-forest-800/50" />
-                <div className="h-20 rounded-lg bg-forest-500/80" />
-              </div>
-
-              {/* Right Panel */}
-              <div className="col-span-3 space-y-3 rounded-lg border border-forest-500/30 p-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-forest-300">📊 SALES</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="h-2 w-full rounded bg-forest-500" />
-                  <div className="h-2 w-3/4 rounded bg-forest-500/70" />
-                  <div className="h-2 w-1/2 rounded bg-forest-500/50" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <DashboardPreview />
       </div>
     </section>
   );

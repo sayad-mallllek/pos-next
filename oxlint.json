@@ -1,0 +1,28 @@
+{
+  "$schema": "https://oxlint.com/config/v1.json",
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "perf": "warn",
+    "style": "warn",
+    "restriction": "warn",
+    "nursery": "off",
+    "security": "error"
+  },
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "plugins": [],
+  "ignore": [
+    ".next/**",
+    "node_modules/**",
+    "out/**",
+    "build/**",
+    "*.config.js",
+    "*.config.ts",
+    "*.config.mjs"
+  ],
+  "rules": {}
+}

@@ -202,3 +202,7 @@
 .animate-shine-pulse {
   animation: shine-pulse 3s infinite linear;
 }
+
+* {
+  scroll-behavior: smooth;
+}
