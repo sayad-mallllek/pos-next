@@ -3,7 +3,24 @@ import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/lib/icons/GoogleIcon";
 import Link from "next/link";
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{
+    redirectTo?: string;
+  }>;
+};
+
+function getSafeRedirectTarget(redirectTo?: string) {
+  if (!redirectTo || !redirectTo.startsWith("/")) {
+    return "/dashboard";
+  }
+
+  return redirectTo;
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const params = await searchParams;
+  const redirectTo = getSafeRedirectTarget(params.redirectTo);
+
   return (
     <>
       <h1 className="text-3xl font-bold text-forest-600">
@@ -11,7 +28,7 @@ export default function LoginPage() {
       </h1>
 
       <div className="mt-8">
-        <LoginForm />
+        <LoginForm redirectTo={redirectTo} />
       </div>
 
       <p className="mt-6 text-center text-sm text-gray-600">

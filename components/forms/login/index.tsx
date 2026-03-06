@@ -19,11 +19,21 @@ export type LoginFormStateType =
     }
   | undefined;
 
-export default function LoginForm() {
+type LoginFormProps = {
+  redirectTo?: string;
+};
+
+export default function LoginForm({ redirectTo }: LoginFormProps) {
   const [state, action, isPending] = useActionState(login, undefined);
 
   return (
     <form className="flex flex-col gap-4" action={action}>
+      <input
+        type="hidden"
+        name="redirectTo"
+        value={redirectTo ?? "/dashboard"}
+      />
+
       <div className="space-y-2">
         <Label htmlFor="email" className="text-gray-700">
           Email address
